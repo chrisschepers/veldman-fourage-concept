@@ -48,24 +48,22 @@ def pagina(bestand,titel,oms,inhoud,ld=False):
 
 pagina("index.html","Hooi, stro en foliebalen kopen | Veldman Fourage Duiven","Hooi, stro en foliebalen in grote balen voor paarden, koeien, geiten en schapen. Van eigen land in Duiven en uit het buitenland. Bel voor een prijs.",f'''
 <section class="hero">
+<figure>{foto("voor2goed-1","Wagens vol hooibalen op een veld onder een blauwe lucht",lcp=True)}</figure>
 <div class="in">
-<h1>Hooi, stro en foliebalen uit Duiven</h1>
+<h1>Hooi, stro en<br>foliebalen uit Duiven</h1>
 <div class="onder"><p>Grote balen voor paarden, koeien, geiten en schapen.</p>
 <div class="acties"><a class="knop" href="#prijs">Vraag een prijs</a><a href="tel:+31621481474">Of bel 06 21 48 14 74</a></div></div>
 </div>
-<figure>{foto("balenGoed-1","Vrachtwagen met aanhanger vol lichtgroene foliebalen op het erf",lcp=True)}</figure>
 </section>
 
 <section class="sectie"><div class="in">
 <h2>Wat er op de wagen ligt</h2>
-<div class="stapel">
-<div class="baal tekst folie b5"><div><h3>Foliebalen</h3><p>Rond en vierkant, geseald. Van eigen grond voor klanten in de buurt, en als groothandel door heel Nederland.</p></div><a href="foliebalen.html">Bekijk foliebalen</a></div>
-<div class="baal foto b7">{foto("voor1","Trekker laadt vierkante foliebalen op een wagen","(max-width:42rem) 100vw, 58vw")}</div>
-<div class="baal foto b4">{foto("IMG_20190625_185608Goed-1","Wagen met hooibalen achter een rode trekker","(max-width:42rem) 100vw, 34vw")}</div>
-<div class="baal tekst hooi b8"><div><h3>Hooi</h3><p>Weidehooi, prairiehooi, gedorst hooi en ronde balen met een late maaidatum. Gesneden of ongesneden, wat u wilt.</p></div><a href="hooi.html">Bekijk de soorten hooi</a></div>
-<div class="baal tekst strogeel b7"><div><h3>Stro</h3><p>Tarwe, gerst, haver en rogge in grote balen, vooral uit Frankrijk. Spaans gehakseld stro per volle vracht.</p></div><a href="stro.html">Bekijk de soorten stro</a></div>
-<div class="baal tekst gras b5"><div><h3>Grasbrokken</h3><p>In big bags van 1000 kg en zakken van 15 kg. Per volle vracht, via wederverkopers.</p></div><a href="#prijs">Vraag naar grasbrokken</a></div>
+<div class="waren">
+<a class="waar w12" href="foliebalen.html">{foto("balenGoed-1","Vrachtwagen met aanhanger vol lichtgroene foliebalen")}<div><h3>Foliebalen</h3><p>Rond en vierkant, geseald. Van eigen grond voor de buurt, als groothandel door heel Nederland.</p><span>Bekijk foliebalen</span></div></a>
+<a class="waar w6" href="hooi.html">{foto("IMG_20190625_185608Goed-1","Wagen met hooibalen achter een rode trekker","(max-width:42rem) 100vw, 50vw")}<div><h3>Hooi</h3><p>Weidehooi, prairiehooi, gedorst hooi en ronde balen met een late maaidatum.</p><span>Bekijk de soorten hooi</span></div></a>
+<a class="waar w6" href="stro.html">{foto("20140519_202725goed-1","Drie hoog geladen wagens met balen bij avondlicht","(max-width:42rem) 100vw, 50vw")}<div><h3>Stro</h3><p>Tarwe, gerst, haver en rogge, vooral uit Frankrijk. Ook Spaans gehakseld stro.</p><span>Bekijk de soorten stro</span></div></a>
 </div>
+<div class="los"><h3>Ook grasbrokken</h3><p>In big bags van 1000 kg en zakken van 15 kg. Per volle vracht, via wederverkopers. <a href="#prijs">Vraag ernaar</a></p></div>
 </div></section>
 
 <section class="band"><div class="in">
@@ -124,14 +122,13 @@ document.getElementById("aanvraag").addEventListener("submit",function(e){{
 def sub(bestand,titel,oms,h1,zin,f,kop,soorten,slot):
     items="".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a,b in soorten)
     pagina(bestand,titel,oms,f'''
-<section class="hero sub"><div class="in"><h1>{h1}</h1>
-<div class="onder"><p>{zin}</p><div class="acties"><a class="knop" href="index.html#prijs">Vraag een prijs</a><a href="tel:+31621481474">Of bel 06 21 48 14 74</a></div></div></div>
-<figure>{foto(f[0],f[1],lcp=True)}</figure></section>
+<section class="hero sub"><figure>{foto(f[0],f[1],lcp=True)}</figure><div class="in"><h1>{h1}</h1>
+<div class="onder"><p>{zin}</p><div class="acties"><a class="knop" href="index.html#prijs">Vraag een prijs</a><a href="tel:+31621481474">Of bel 06 21 48 14 74</a></div></div></div></section>
 <section class="sectie"><div class="in"><h2>{kop}</h2><div class="soorten">{items}</div></div></section>
 <section class="band"><div class="in slot"><h2>{slot}</h2><a class="knop" href="index.html#prijs">Vraag een prijs</a></div></section>''')
 
 sub("hooi.html","Hooi kopen in grote balen | Veldman Fourage Duiven","Weidehooi, Frans prairiehooi, gedorst hooi en ronde balen met uitgestelde maaidatum. Gesneden of ongesneden, van eigen land en uit het buitenland.",
-"Hooi in grote balen","Van eigen land in Duiven en uit de landen eromheen.",("voor2goed-1","Wagens vol hooibalen op een veld onder een blauwe lucht"),"Vier soorten hooi",
+"Hooi in grote balen","Van eigen land in Duiven en uit de landen eromheen.",("IMG_0694goed","Rij wagens vol hooibalen met een rode trekker"),"Vier soorten hooi",
 [("Weidehooi","Hooi van grasland. Vraag wat er nu ligt en waar het vandaan komt."),("Prairiehooi","Komt uit Frankrijk."),("Gedorst hooi","Uit Nederland, Frankrijk en Denemarken. Het graszaad is er al uit gedorst."),("Uitgestelde maaidatum","Ronde balen van gras dat pas vanaf 15 juni is gemaaid.")],
 "Gesneden of ongesneden, u kiest")
 sub("stro.html","Stro kopen in grote balen | Veldman Fourage Duiven","Tarwestro, gerstestro, haverstro en roggestro in grote balen, vooral uit Frankrijk. Spaans gehakseld stro per volle vracht door heel Nederland.",
