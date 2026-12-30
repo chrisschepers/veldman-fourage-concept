@@ -53,6 +53,8 @@ a:hover{text-decoration-thickness:.16em}
 
 .knop{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:var(--space-2) var(--space-4);background:var(--stro);color:var(--inkt);font:700 var(--t-basis)/1.2 var(--tekst);text-decoration:none;border:0;border-radius:4px;cursor:pointer}
 .knop:hover{background:var(--stro-diep)}
+.knop.tweede{background:none;color:var(--inkt);box-shadow:inset 0 0 0 2px var(--inkt)}
+.knop.tweede:hover{background:var(--folie)}
 .knop:active{transform:translateY(1px)}
 .knop:disabled{opacity:.55;cursor:not-allowed;background:var(--inkt-zacht)}
 
@@ -102,6 +104,7 @@ a:hover{text-decoration-thickness:.16em}
 .loods.hero img{object-position:50% 45%}
 .loods.hero figure::after{background:linear-gradient(var(--lucht),var(--lucht-half) 45%,var(--lucht) 88%)}
 .slot p{margin-top:var(--space-3)}
+.adres li a{display:inline-flex;align-items:center;min-height:40px}
 .adres .afhaal{font-size:1.75rem;margin:var(--space-5) 0 var(--space-2)}
 .adres p+p{margin-top:var(--space-3)}
 

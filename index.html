@@ -29,7 +29,7 @@
 <div class="in">
 <h1>Hooi, stro en<br>foliebalen uit Duiven</h1>
 <div class="onder"><p>Grote balen voor paarden, koeien, geiten en schapen.</p>
-<div class="acties"><a class="knop" href="#prijs">Vraag een prijs</a><a href="tel:+31621481474">Of bel 06 21 48 14 74</a></div></div>
+<div class="acties"><a class="knop" href="#prijs">Vraag een prijs</a><a href="https://wa.me/31621481474?text=Hallo%2C%20ik%20heb%20een%20vraag.">Of stuur een WhatsApp</a></div></div>
 </div>
 </section>
 
@@ -63,18 +63,18 @@
 </div></section>
 
 <section class="sectie" id="prijs"><div class="in aanvraag">
-<div><h2>Vraag een prijs</h2><p>Vul in wat u zoekt. Uw e-mailprogramma opent met een ingevuld bericht, dat u zelf verstuurt.</p>
+<div><h2>Vraag een prijs</h2><p>Vul in wat u zoekt. WhatsApp of uw e-mail opent met een ingevuld bericht, dat u zelf verstuurt.</p>
 <form id="aanvraag" action="mailto:info@veldman-fourage.nl" method="post" enctype="text/plain">
 <div><label for="product">Product</label><select id="product" name="Product"><option>Foliebalen</option><option>Hooi</option><option>Stro</option><option>Gehakseld stro</option><option>Houtbriketten</option><option>Houtpellets</option></select></div>
 <div><label for="hoeveel">Hoeveel ongeveer?</label><input id="hoeveel" name="Hoeveelheid" placeholder="20 balen, een pallet, een vracht" required></div>
 <div><label for="plaats">Plaats van levering</label><input id="plaats" name="Plaats" autocomplete="address-level2" required></div>
 <div><label for="dieren">Voor welke dieren?</label><input id="dieren" name="Dieren" placeholder="Paarden"></div>
 <div class="vol"><label for="vraag">Verder nog iets?</label><textarea id="vraag" name="Opmerking"></textarea></div>
-<div class="vol"><button class="knop" type="submit">Open de e-mail</button></div>
+<div class="vol"><div class="acties"><button class="knop" type="submit" value="whatsapp">Open WhatsApp</button><button class="knop tweede" type="submit" value="mail">Open de e-mail</button></div></div>
 </form></div>
-<div class="adres"><h3>Liever bellen?</h3>
-<a class="tel" href="tel:+31621481474">06 21 48 14 74</a><br>
-<a href="mailto:info@veldman-fourage.nl">info@veldman-fourage.nl</a>
+<div class="adres"><h3>Liever direct contact?</h3>
+<a class="tel" href="tel:+31621481474">06 21 48 14 74</a>
+<ul><li><a href="https://wa.me/31621481474?text=Hallo%2C%20ik%20heb%20een%20vraag.">Stuur een WhatsApp</a></li><li><a href="https://wa.me/c/31621481474">Bekijk de catalogus in WhatsApp</a></li><li><a href="mailto:info@veldman-fourage.nl">info@veldman-fourage.nl</a></li></ul>
 <address>HTJ Veldman<br>Engsestraat 32<br>6921 PR Duiven</address>
 <h3 class="afhaal">Briketten en pellets afhalen</h3><p>Zaterdagochtend van 8.45 tot 12.30 uur, andere dagen op afspraak. In de zomertijd alleen op afspraak.</p>
 <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Engsestraat+32+Duiven">Open de route in Google Maps</a></p></div>
@@ -83,14 +83,17 @@
 document.getElementById("aanvraag").addEventListener("submit",function(e){
   e.preventDefault();
   var r=[];new FormData(this).forEach(function(v,k){if(v)r.push(k+": "+v)});
-  location.href="mailto:info@veldman-fourage.nl?subject="+encodeURIComponent("Prijsaanvraag "+this.product.value)+"&body="+encodeURIComponent(r.join("\n"));
+  var t=r.join("\n"),s="Prijsaanvraag "+this.product.value;
+  location.href=e.submitter&&e.submitter.value==="mail"
+    ?"mailto:info@veldman-fourage.nl?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t)
+    :"https://wa.me/31621481474?text="+encodeURIComponent(s+"\n"+t);
 });
 </script>
 </main>
 <footer><div class="in">
 <div><a class="merk" href="index.html">Veldman Fourage</a><p>Engsestraat 32<br>6921 PR Duiven</p></div>
 <ul><li><a href="foliebalen.html">Foliebalen</a></li><li><a href="hooi.html">Hooi</a></li><li><a href="stro.html">Stro</a></li><li><a href="houtbriketten.html">Briketten</a></li><li><a href="houtpellets.html">Pellets</a></li><li><a href="index.html#prijs">Prijs aanvragen</a></li></ul>
-<ul><li>KvK 09194467</li><li>Btw NL161976207B01</li><li><a href="http://www.veldman-fourage.nl/algemene-voorwaarden/">Algemene voorwaarden</a></li><li><a href="https://nl-nl.facebook.com/VeldmanFourage/">Veldman Fourage op Facebook</a></li></ul>
+<ul><li><a href="https://wa.me/c/31621481474">Catalogus in WhatsApp</a></li><li>KvK 09194467</li><li>Btw NL161976207B01</li><li><a href="http://www.veldman-fourage.nl/algemene-voorwaarden/">Algemene voorwaarden</a></li><li><a href="https://nl-nl.facebook.com/VeldmanFourage/">Veldman Fourage op Facebook</a></li></ul>
 </div></footer>
 </body>
 </html>

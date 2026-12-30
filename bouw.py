@@ -10,6 +10,9 @@ def eigen(naam,alt,lcp=False):
     w,h=Image.open(f"foto/{naam}.webp").size
     return f'<img src="foto/{naam}.webp" width="{w}" height="{h}" alt="{alt}" {'fetchpriority="high"' if lcp else 'loading="lazy"'} decoding="async">'
 NAV=[("foliebalen.html","Foliebalen"),("hooi.html","Hooi"),("stro.html","Stro"),("houtbriketten.html","Briketten"),("houtpellets.html","Pellets")]
+from urllib.parse import quote
+def wa(tekst="Hallo, ik heb een vraag."): return "https://wa.me/31621481474?text="+quote(tekst)
+CATALOGUS="https://wa.me/c/31621481474"
 LD={"@context":"https://schema.org","@type":"LocalBusiness","name":"Veldman Fourage","url":"http://www.veldman-fourage.nl/","telephone":"+31621481474","email":"info@veldman-fourage.nl","address":{"@type":"PostalAddress","streetAddress":"Engsestraat 32","postalCode":"6921 PR","addressLocality":"Duiven","addressCountry":"NL"},"areaServed":{"@type":"Country","name":"Nederland"},"sameAs":["https://nl-nl.facebook.com/VeldmanFourage/"]}
 def pagina(bestand,titel,oms,inhoud,ld=False):
     nav="".join(f'<li><a href="{h}"{" aria-current=page" if h==bestand else ""}>{t}</a></li>' for h,t in NAV)
@@ -44,7 +47,7 @@ def pagina(bestand,titel,oms,inhoud,ld=False):
 <footer><div class="in">
 <div><a class="merk" href="index.html">Veldman Fourage</a><p>Engsestraat 32<br>6921 PR Duiven</p></div>
 <ul>{nav}<li><a href="index.html#prijs">Prijs aanvragen</a></li></ul>
-<ul><li>KvK 09194467</li><li>Btw NL161976207B01</li><li><a href="http://www.veldman-fourage.nl/algemene-voorwaarden/">Algemene voorwaarden</a></li><li><a href="https://nl-nl.facebook.com/VeldmanFourage/">Veldman Fourage op Facebook</a></li></ul>
+<ul><li><a href="{CATALOGUS}">Catalogus in WhatsApp</a></li><li>KvK 09194467</li><li>Btw NL161976207B01</li><li><a href="http://www.veldman-fourage.nl/algemene-voorwaarden/">Algemene voorwaarden</a></li><li><a href="https://nl-nl.facebook.com/VeldmanFourage/">Veldman Fourage op Facebook</a></li></ul>
 </div></footer>
 </body>
 </html>
@@ -56,7 +59,7 @@ pagina("index.html","Hooi, stro en foliebalen kopen | Veldman Fourage Duiven","H
 <div class="in">
 <h1>Hooi, stro en<br>foliebalen uit Duiven</h1>
 <div class="onder"><p>Grote balen voor paarden, koeien, geiten en schapen.</p>
-<div class="acties"><a class="knop" href="#prijs">Vraag een prijs</a><a href="tel:+31621481474">Of bel 06 21 48 14 74</a></div></div>
+<div class="acties"><a class="knop" href="#prijs">Vraag een prijs</a><a href="{wa()}">Of stuur een WhatsApp</a></div></div>
 </div>
 </section>
 
@@ -90,18 +93,18 @@ pagina("index.html","Hooi, stro en foliebalen kopen | Veldman Fourage Duiven","H
 </div></section>
 
 <section class="sectie" id="prijs"><div class="in aanvraag">
-<div><h2>Vraag een prijs</h2><p>Vul in wat u zoekt. Uw e-mailprogramma opent met een ingevuld bericht, dat u zelf verstuurt.</p>
+<div><h2>Vraag een prijs</h2><p>Vul in wat u zoekt. WhatsApp of uw e-mail opent met een ingevuld bericht, dat u zelf verstuurt.</p>
 <form id="aanvraag" action="mailto:info@veldman-fourage.nl" method="post" enctype="text/plain">
 <div><label for="product">Product</label><select id="product" name="Product"><option>Foliebalen</option><option>Hooi</option><option>Stro</option><option>Gehakseld stro</option><option>Houtbriketten</option><option>Houtpellets</option></select></div>
 <div><label for="hoeveel">Hoeveel ongeveer?</label><input id="hoeveel" name="Hoeveelheid" placeholder="20 balen, een pallet, een vracht" required></div>
 <div><label for="plaats">Plaats van levering</label><input id="plaats" name="Plaats" autocomplete="address-level2" required></div>
 <div><label for="dieren">Voor welke dieren?</label><input id="dieren" name="Dieren" placeholder="Paarden"></div>
 <div class="vol"><label for="vraag">Verder nog iets?</label><textarea id="vraag" name="Opmerking"></textarea></div>
-<div class="vol"><button class="knop" type="submit">Open de e-mail</button></div>
+<div class="vol"><div class="acties"><button class="knop" type="submit" value="whatsapp">Open WhatsApp</button><button class="knop tweede" type="submit" value="mail">Open de e-mail</button></div></div>
 </form></div>
-<div class="adres"><h3>Liever bellen?</h3>
-<a class="tel" href="tel:+31621481474">06 21 48 14 74</a><br>
-<a href="mailto:info@veldman-fourage.nl">info@veldman-fourage.nl</a>
+<div class="adres"><h3>Liever direct contact?</h3>
+<a class="tel" href="tel:+31621481474">06 21 48 14 74</a>
+<ul><li><a href="{wa()}">Stuur een WhatsApp</a></li><li><a href="{CATALOGUS}">Bekijk de catalogus in WhatsApp</a></li><li><a href="mailto:info@veldman-fourage.nl">info@veldman-fourage.nl</a></li></ul>
 <address>HTJ Veldman<br>Engsestraat 32<br>6921 PR Duiven</address>
 <h3 class="afhaal">Briketten en pellets afhalen</h3><p>Zaterdagochtend van 8.45 tot 12.30 uur, andere dagen op afspraak. In de zomertijd alleen op afspraak.</p>
 <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Engsestraat+32+Duiven">Open de route in Google Maps</a></p></div>
@@ -110,7 +113,10 @@ pagina("index.html","Hooi, stro en foliebalen kopen | Veldman Fourage Duiven","H
 document.getElementById("aanvraag").addEventListener("submit",function(e){{
   e.preventDefault();
   var r=[];new FormData(this).forEach(function(v,k){{if(v)r.push(k+": "+v)}});
-  location.href="mailto:info@veldman-fourage.nl?subject="+encodeURIComponent("Prijsaanvraag "+this.product.value)+"&body="+encodeURIComponent(r.join("\\n"));
+  var t=r.join("\\n"),s="Prijsaanvraag "+this.product.value;
+  location.href=e.submitter&&e.submitter.value==="mail"
+    ?"mailto:info@veldman-fourage.nl?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t)
+    :"https://wa.me/31621481474?text="+encodeURIComponent(s+"\\n"+t);
 }});
 </script>''',ld=True)
 
@@ -118,7 +124,7 @@ def sub(bestand,titel,oms,h1,zin,f,kop,soorten,slot,duo=""):
     items="".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a,b in soorten)
     pagina(bestand,titel,oms,f'''
 <section class="hero sub"><figure>{foto(f[0],f[1],lcp=True)}</figure><div class="in"><h1>{h1}</h1>
-<div class="onder"><p>{zin}</p><div class="acties"><a class="knop" href="index.html#prijs">Vraag een prijs</a><a href="tel:+31621481474">Of bel 06 21 48 14 74</a></div></div></div></section>
+<div class="onder"><p>{zin}</p><div class="acties"><a class="knop" href="index.html#prijs">Vraag een prijs</a><a href="{wa("Hallo, ik heb een vraag over "+bestand[:-5]+".")}">Of stuur een WhatsApp</a></div></div></div></section>
 <section class="sectie"><div class="in"><h2>{kop}</h2><div class="soorten">{items}</div>{duo}</div></section>
 <section class="band"><div class="in slot"><h2>{slot}</h2><a class="knop" href="index.html#prijs">Vraag een prijs</a></div></section>''')
 
@@ -141,7 +147,7 @@ def hout(bestand,titel,oms,h1,zin,f,rijen,kop,soorten,duo=""):
     items="".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a,b in soorten)
     pagina(bestand,titel,oms,f'''
 <section class="hero sub loods"><figure>{eigen(f[0],f[1],lcp=True)}</figure><div class="in"><h1>{h1}</h1>
-<div class="onder"><p>{zin}</p><div class="acties"><a class="knop" href="tel:+31621481474">Bel 06 21 48 14 74</a><a href="index.html#prijs">Of vraag per e-mail</a></div></div></div></section>
+<div class="onder"><p>{zin}</p><div class="acties"><a class="knop" href="tel:+31621481474">Bel 06 21 48 14 74</a><a href="{wa("Hallo, ik heb een vraag over "+bestand[:-5]+".")}">Of stuur een WhatsApp</a></div></div></div></section>
 <section class="band"><div class="in"><h2>Prijzen, afgehaald in Duiven</h2>
 <table class="tabel"><thead><tr><th scope="col">Soort</th><th scope="col">Hout</th><th scope="col">Per zak</th><th scope="col">Volle pallet</th></tr></thead><tbody>{t}</tbody></table>
 <p class="uitleg">Prijzen van december 2026. Bel even voor de prijs van vandaag.</p></div></section>
