@@ -35,7 +35,6 @@ p{max-width:60ch}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.09em}
 a:hover{text-decoration-thickness:.16em}
 :focus-visible{outline:3px solid var(--inkt);outline-offset:3px}
-.donker :focus-visible,.gras:focus-visible{outline-color:var(--wit)}
 .in{width:100%;max-width:calc(var(--breed) + 2*var(--marge));margin-inline:auto;padding-inline:var(--marge)}
 .skip{position:absolute;left:var(--space-3);top:0;transform:translateY(-120%);background:var(--inkt);color:var(--wit);padding:var(--space-2) var(--space-3);z-index:9}
 .skip:focus{transform:none}
@@ -98,12 +97,13 @@ a:hover{text-decoration-thickness:.16em}
 .verhaal h2{margin-bottom:var(--space-4)}
 .verhaal p+p{margin-top:var(--space-3)}
 
-.donker{background:var(--gras);color:var(--wit);padding-block:var(--space-7)}
-.donker .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-5) var(--space-6)}
-.donker h2+p{margin-top:var(--space-4)}
-.keur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-5)}
-.keur dt{font:800 var(--t-item)/1 var(--kop)}
-.keur dd{margin-top:var(--space-1)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-6)}
+.duo figure{aspect-ratio:4/3;border-radius:4px;overflow:hidden}
+.loods.hero img{object-position:50% 45%}
+.loods.hero figure::after{background:linear-gradient(var(--lucht),var(--lucht-half) 45%,var(--lucht) 88%)}
+.slot p{margin-top:var(--space-3)}
+.adres .afhaal{font-size:1.75rem;margin:var(--space-5) 0 var(--space-2)}
+.adres p+p{margin-top:var(--space-3)}
 
 .aanvraag{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-6)}
 .aanvraag h2{margin-bottom:var(--space-3)}
@@ -132,13 +132,15 @@ footer li a{display:inline-flex;align-items:center;min-height:36px}
 footer :focus-visible{outline-color:var(--wit)}
 
 @media (max-width:60rem){
-  .verhaal,.aanvraag,.donker .in{grid-template-columns:minmax(0,1fr)}
+  .verhaal,.aanvraag{grid-template-columns:minmax(0,1fr)}
   footer .in{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:42rem){
   :root{--space-8:5rem;--space-7:4rem}
   .kop .in{padding-block:var(--space-2)}
   .kop nav{order:3;width:100%}
+  .kop nav ul{flex-wrap:wrap;gap:0 var(--space-3)}
+  .duo{grid-template-columns:minmax(0,1fr)}
   .waar{grid-column:1/-1;min-height:23rem}
   .waar>div{padding:var(--space-4)}
   .hero .in{padding-top:9rem}
